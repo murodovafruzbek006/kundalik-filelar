@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Fayl yuklash{% endblock %}
+{% block content %}
+<h1>Fayl yuklash</h1>
+<form method="post" enctype="multipart/form-data" class="card">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Yuklash</button>
+  <a class="btn secondary" href="{% url 'notes:list' %}">Bekor qilish</a>
+</form>
+{% endblock %}

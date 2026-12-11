@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SecureNotes{% endblock %}</title>
+  {# CSP sababli inline uslub ishlatilmaydi: faqat tashqi fayl #}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'notes:list' %}">SecureNotes</a>
+    <nav>
+      {% if user.is_authenticated %}
+        <span class="user">{{ user.username }}</span>
+        <form method="post" action="{% url 'accounts:logout' %}" class="inline">
+          {% csrf_token %}
+          <button type="submit" class="link">Chiqish</button>
+        </form>
+      {% else %}
+        <a href="{% url 'accounts:login' %}">Kirish</a>
+        <a href="{% url 'accounts:register' %}">Ro'yxatdan o'tish</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="container">
+    {% for message in messages %}
+      <div class="alert {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

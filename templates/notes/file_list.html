@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Fayllarim{% endblock %}
+{% block content %}
+<h1>Mening fayllarim</h1>
+
+<form method="get" class="search">
+  <input type="text" name="q" value="{{ q }}" placeholder="Sarlavha yoki fayl nomi bo'yicha qidirish..." maxlength="100">
+  <button type="submit">Qidirish</button>
+  <a class="btn" href="{% url 'notes:upload' %}">+ Fayl yuklash</a>
+</form>
+
+{% for f in files %}
+  <article class="card">
+    {# {{ }} avtomatik escape qilinadi #}
+    <h3>{{ f.title }}</h3>
+    <small>{{ f.original_name }} &middot; {{ f.size|filesizeformat }} &middot; {{ f.created_at|date:"d.m.Y H:i" }}</small>
+    <div class="actions">
+      <a class="btn" href="{% url 'notes:download' f.pk %}">Yuklab olish</a>
+      <form method="post" action="{% url 'notes:delete' f.pk %}" class="inline">
+        {% csrf_token %}
+        <button type="submit" class="danger">O'chirish</button>
+      </form>
+    </div>
+  </article>
+{% empty %}
+  <p>Fayllar topilmadi.</p>
+{% endfor %}
+{% endblock %}

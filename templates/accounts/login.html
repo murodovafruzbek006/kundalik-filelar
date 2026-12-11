@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Kirish{% endblock %}
+{% block content %}
+<h1>Tizimga kirish</h1>
+<form method="post" class="card">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.GET.next }}">
+  {{ form.as_p }}
+  <button type="submit">Kirish</button>
+</form>
+<p>Akkauntingiz yo'qmi? <a href="{% url 'accounts:register' %}">Ro'yxatdan o'ting</a></p>
+{% endblock %}
